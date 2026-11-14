@@ -14,6 +14,17 @@ A firstmate home whose `config/self-update-source` names a fork branch (for exam
 This skill does that sync, then hands off to `/updatefirstmate`.
 Run it from the firstmate home, the repo root that holds `config/self-update-source`.
 
+## Dependency update proposals
+
+Before either update path below, check external CLI dependencies without changing any installation.
+Derive the inventory from `bin/fm-bootstrap.sh`'s common tools, `bin/fm-backend.sh`'s resolved backend requirements, and CLI calls in `bin/` and the loaded skills: include `lavish-axi`, `gh-axi`, `tasks-axi`, `quota-axi`, `chrome-devtools-axi`, and `no-mistakes`, plus applicable tools such as `treehouse`, `node`, `git`, `gh`, `jq`, and forge or harness CLIs.
+Reuse `FM_BOOTSTRAP_DETECT_ONLY=1 FM_BOOTSTRAP_NETWORK=skip bash bin/fm-bootstrap.sh` for existing minimum-version and capability diagnostics; its checks and the shared `bin/fm-tasks-axi-lib.sh` and `bin/fm-quota-axi-lib.sh` own requirements, so do not copy floors or write replacement checks here.
+For each tool, identify the installed executable/version and its actual install channel, then compare with that channel's latest published stable version using read-only metadata, such as `npm view <package> version`, Homebrew's current formula/cask metadata, or the tool's official release metadata for standalone installs.
+Do not assume the executable name is the package name or that bootstrap's minimum is the latest release; report missing tools, unparseable versions, stale metadata, and failed lookups as unchecked rather than current.
+Report outdated tools with installed, latest, required minimum/capability (or no declared floor), and the exact channel-appropriate upgrade command, using bootstrap's remediation and the tool's current help rather than guessing flags.
+Ask the captain to approve the named commands before running any dependency upgrade; never upgrade, uninstall, or clean up automatically, and never run bootstrap's `install` mode during this check.
+Include unresolved dependency proposals in the final report; a proposal alone does not authorize an upgrade or stop the existing update flow, but an unmet requirement must be reported before a step that needs it.
+
 ## 1. Check preconditions
 
 ```sh
